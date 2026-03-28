@@ -1,4 +1,4 @@
-from .extensions import db 
+from ..extensions import db 
 
 class Continent(db.Model):
     __tablename__ = 'continent'
@@ -14,7 +14,7 @@ class Country(db.Model):
     __tablename__ = 'country'
     id = db.Column(db.String(2), primary_key=True)
     name = db.Column('Страна', db.String(100), nullable=False)
-    continent_id = db.Column(db.Integer, db.ForeignKey('continent.id'))
+    continent_id = db.Column(db.String(3), db.ForeignKey('continent.id'))
     continent = db.relationship("Continent", back_populates="countries")
     airports = db.relationship("Airport", cascade='all, delete')
     
@@ -27,7 +27,7 @@ class Airport(db.Model):
     __tablename__ = 'airport'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column('Аэропорт', db.String(100), nullable=False)
-    country_id = db.Column(db.Integer, db.ForeignKey('country.id'))
+    country_id = db.Column(db.String(2), db.ForeignKey('country.id'))
     country = db.relationship("Country", back_populates="airports")
     passangers = db.relationship("Passanger", cascade='all, delete')
     

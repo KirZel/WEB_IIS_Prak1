@@ -5,12 +5,16 @@ from .upload_db import continents_upload, country_upload, airports_upload, passa
 # Импортируем маршруты
 from app.views import main
 from .extensions import db
-from .models import Continent, Country, Airport, Passanger
+from .models.models import Continent, Country, Airport, Passanger
 
 from .query import query1
 
+from .routes import title, passanger, aggregate
+
+
 def create_app():
     app = Flask(__name__)
+    app.json.ensure_ascii = False
     app.config.from_object(DevelopmentConfig)
 
     # Инициализация расширений
@@ -31,7 +35,9 @@ def create_app():
     #passanger_upload()
 
     # Регистрация Blueprint-ов
-    app.register_blueprint(main)
+    app.register_blueprint(title.bp_title, url_prefix="/api/v1/title")
+    app.register_blueprint(passanger.passanger_bp, url_prefix="/api/v1/passangers")
+    app.register_blueprint(aggregate.aggregate_bp, url_prefix="/api/v1/aggregate")
 
     return app
 

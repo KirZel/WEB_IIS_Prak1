@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template
-from .models import Continent, Country, Airport, Passanger
+from .models.models import Continent, Country, Airport, Passanger
 from .extensions import db
 from sqlalchemy import func
 from .query import query1, query2, query3, query4, query5

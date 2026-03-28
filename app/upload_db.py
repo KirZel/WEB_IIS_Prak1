@@ -1,4 +1,4 @@
-from .models import Continent, Country, Airport, Passanger
+from .models.models import Continent, Country, Airport, Passanger
 from .extensions import db
 import csv
 
